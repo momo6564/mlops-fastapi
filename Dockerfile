@@ -10,5 +10,6 @@ RUN python -m pip install --no-cache-dir --user -r requirements.txt
 
 COPY --chown=1000:1000 main.py model.joblib.b64 ./
 RUN base64 -d model.joblib.b64 > model.joblib
+
 EXPOSE 7860
-CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "exec python -m uvicorn main:app --host 0.0.0.0 --port ${PORT:-7860}"]
